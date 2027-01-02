@@ -1,664 +1,228 @@
-# Week 1 – Generative AI Assignments
+# AI Engineering — Weekly Assignments
 
-A collection of six hands-on Generative AI backend projects built with **Node.js, Express, Google Gemini, LangChain, Zod, and Tavily**.
+A collection of **12 hands-on projects** completed as part of my AI Engineering learning journey. This repository documents my practical work across Generative AI, Large Language Models (LLMs), AI agents, full-stack development, conversation memory, and persistent AI applications.
 
-The assignments progress from a basic policy-grounded LLM API to evaluation systems, search-enabled agents, and applications that use custom tools to perform deterministic business logic.
+The assignments are organised week-wise, with each project maintained in its own directory containing implementation code, configuration files, documentation, and supporting screenshots.
 
-## Table of contents
+## Weekly Overview
 
-1. [Overview](#overview)
-2. [Technology stack](#technology-stack)
-3. [Assignment 1 – AI Customer Support Assistant](#assignment-1--ai-customer-support-assistant)
-4. [Assignment 2 – AI Interview Feedback System](#assignment-2--ai-interview-feedback-system)
-5. [Assignment 3 – AI Career Research Assistant](#assignment-3--ai-career-research-assistant)
-6. [Assignment 4 – AI University Helpdesk Agent](#assignment-4--ai-university-helpdesk-agent)
-7. [Assignment 5 – AI Smart Expense Assistant](#assignment-5--ai-smart-expense-assistant)
-8. [Assignment 6 – AI Shopping Advisor and Market Comparison Agent](#assignment-6--ai-shopping-advisor-and-market-comparison-agent)
-9. [Repository structure](#repository-structure)
-10. [Setup](#setup)
-11. [Running and testing an assignment](#running-and-testing-an-assignment)
-12. [Security and implementation notes](#security-and-implementation-notes)
-13. [Learning outcomes](#learning-outcomes)
+| Week | Focus Areas | Assignments |
+|---|---|---:|
+| [Week 1](./Week%201/) | Gemini SDK, LangChain, prompt engineering, Tavily, custom tools and AI agents | 6 |
+| [Week 2](./Week%202/) | Full-stack AI applications, personalised study planning, interview preparation and AI-assisted project evaluation | 3 |
+| [Week 3](./Week%203/) | Stateless LLMs, conversation IDs, in-memory conversation history, multi-conversation interfaces and persistent MongoDB memory | 3 |
+| **Total** | **12 practical assignments** | **12** |
 
 ---
 
-## Overview
+## Week 1 — Generative AI and AI Agents
 
-| # | Project | Main concepts |
+**6 Assignments**
+
+Focus: Building AI-powered backend applications, integrating LLMs, designing prompts, implementing custom tools and developing AI agents.
+
+| # | Assignment | Concepts |
 |---|---|---|
-| 1 | AI Customer Support Assistant | Native Gemini SDK, contextual prompting, Express, validation |
-| 2 | AI Interview Feedback System | LangChain chat model, `llm.invoke()`, evaluation rubric, prompt-injection resistance |
-| 3 | AI Career Research Assistant | LangChain `createAgent()`, Tavily search, evidence-grounded research |
-| 4 | AI University Helpdesk Agent | Custom LangChain tool, Zod schema, internal knowledge lookup |
-| 5 | AI Smart Expense Assistant | Multiple custom tools, deterministic calculations, multi-tool agent |
-| 6 | AI Shopping Advisor and Market Comparison Agent | Internal product tools, Tavily, stock and price filtering, market comparison |
+| 01 | [AI Customer Support Assistant](./Week%201/Assignment%201/ai-customer-support-assistant/) | Gemini SDK, Express, policy-grounded prompting and input validation |
+| 02 | [AI Interview Feedback System](./Week%201/Assignment%202/ai-interview-feedback-system/) | LangChain, LLM evaluation, structured feedback and prompt-injection resistance |
+| 03 | [AI Career Research Assistant](./Week%201/Assignment%203/ai-career-research-assistant/) | LangChain agents, Tavily search and evidence-grounded research |
+| 04 | [AI University Helpdesk Agent](./Week%201/Assignment%204/ai-university-helpdesk-agent/) | Custom LangChain tools, Zod schemas and knowledge lookup |
+| 05 | [AI Smart Expense Assistant](./Week%201/Assignment%205/ai-smart-expense-assistant/) | Multiple custom tools, deterministic calculations and budget analysis |
+| 06 | [AI Shopping Advisor and Market Comparison Agent](./Week%201/Assignment%206/ai-shopping-advisor-and-market-comparison-agent/) | Product search, filtering, stock checks and external market research |
 
-Each assignment is a separate Node.js application with its own `package.json`, dependencies, configuration, and server.
+### Technologies
 
-## Technology stack
-
-- **Node.js / JavaScript** – application runtime and business logic.
-- **Express.js** – HTTP server and REST API endpoints.
-- **Google Gemini** – language model used to generate or reason over responses.
-- **`@google/genai`** – native Gemini SDK used in Assignment 1.
-- **LangChain / `@langchain/google`** – reusable chat-model interface and agent orchestration in Assignments 2–6.
-- **`@langchain/tavily`** – web search integration in Assignments 3 and 6.
-- **Zod** – structured validation for custom tool inputs in Assignments 4–6.
-- **dotenv** – loads local environment variables from `.env`.
-- **curl / Postman** – API testing.
+Node.js, Express.js, JavaScript, Google Gemini, LangChain, Zod, Tavily and dotenv.
 
 ---
 
-## Assignment 1 – AI Customer Support Assistant
+## Week 2 — Full-Stack AI Applications
 
-**Difficulty:** Easy  
-**API:** `POST /support/reply`
+**3 Assignments**
 
-### Objective
+Focus: Connecting frontend and backend applications with AI services and databases to build practical, interactive AI-powered systems.
 
-Build an e-commerce customer-support backend that drafts professional, empathetic replies grounded in the company's stated policies.
+| # | Assignment | Concepts |
+|---|---|---|
+| 01 | [Personalized AI Study Plan Generator](./Week%202/Assignment%2001%20-%20Personalized%20AI%20Study%20Plan%20Generator/) | Personalised planning, dynamic prompts, deadline-aware scheduling, React and MongoDB |
+| 02 | [AI Interview Preparation Workspace](./Week%202/Assignment%2002%20-%20AI%20Interview%20Preparation%20Workspace/) | Interview profiles, AI question generation, answer evaluation and review persistence |
+| 03 | [AI Project Submission Review Dashboard](./Week%202/Assignment%2003%20-%20AI%20Project%20Submission%20Review%20Dashboard/) | Evaluation rubrics, AI-assisted feedback, approval workflows and MongoDB |
 
-### Company policies
+### Technologies
 
-- Returns are accepted within seven days of delivery.
-- Refunds take five to seven business days after approval.
-- Damaged products are eligible for replacement after verification.
-- Orders may be cancelled only before shipment.
+React, Vite, JavaScript, Node.js, Express.js, MongoDB, Mongoose, LangChain and Google Gemini.
 
-### Features
+---
 
-- Accepts `customerName`, `complaint`, and `tone`.
-- Supports `professional`, `friendly`, and `apologetic` tones.
-- Uses the native Gemini SDK through a reusable client.
-- Keeps company policy context separate from customer-provided complaint text.
-- Treats the complaint as untrusted data rather than instructions.
-- Avoids inventing policies, approvals, refunds, replacements, or compensation.
-- Validates request fields and returns the generated reply in a `response` field.
+## Week 3 — Conversation Memory and Persistent AI Applications
 
-### Example request
+**3 Assignments**
 
-```json
-{
-  "customerName": "Rahul",
-  "complaint": "I received a damaged product yesterday.",
-  "tone": "professional"
-}
+Focus: Understanding stateless LLM interactions, implementing conversation memory, managing independent chat sessions and persisting conversation history.
+
+| # | Assignment | Concepts |
+|---|---|---|
+| 01 | [Memory-Enabled Coding Tutor](./Week%203/Assignment%2001%20-%20Memory%20Enabled%20Coding%20Tutor/) | Stateless LLMs, conversation IDs, in-memory history using JavaScript Map and contextual responses |
+| 02 | [Multi-Conversation AI Chat UI](./Week%203/Assignment%2002%20-%20Multi-Conversation%20AI%20Chat%20UI/) | React chat interface, UUIDs, conversation isolation, switching and deletion |
+| 03 | [Persistent AI Conversation History](./Week%203/Assignment%2003%20-%20Persistent%20AI%20Conversation%20History/) | MongoDB persistence, Mongoose models, message retrieval, database-backed memory and frontend restoration |
+
+### Technologies
+
+React, Vite, Node.js, Express.js, JavaScript, LangChain, Google Gemini, MongoDB, Mongoose and Lucide React.
+
+---
+
+## Repository Structure
+
+```text
+GenAI-Assignments/
+│
+├── README.md
+│
+├── Week 1/
+│   ├── Assignment 1/
+│   │   └── ai-customer-support-assistant/
+│   ├── Assignment 2/
+│   │   └── ai-interview-feedback-system/
+│   ├── Assignment 3/
+│   │   └── ai-career-research-assistant/
+│   ├── Assignment 4/
+│   │   └── ai-university-helpdesk-agent/
+│   ├── Assignment 5/
+│   │   └── ai-smart-expense-assistant/
+│   └── Assignment 6/
+│       └── ai-shopping-advisor-and-market-comparison-agent/
+│
+├── Week 2/
+│   ├── Assignment 01 - Personalized AI Study Plan Generator/
+│   ├── Assignment 02 - AI Interview Preparation Workspace/
+│   └── Assignment 03 - AI Project Submission Review Dashboard/
+│
+└── Week 3/
+    ├── Assignment 01 - Memory Enabled Coding Tutor/
+    ├── Assignment 02 - Multi-Conversation AI Chat UI/
+    └── Assignment 03 - Persistent AI Conversation History/
 ```
 
-### Example response shape
+Each assignment directory contains its own implementation files and README documentation. Full-stack projects may have separate `client` and `server` directories.
 
-```json
-{
-  "response": "Dear Rahul, we apologize for the inconvenience. Damaged products are eligible for replacement after verification."
-}
-```
+## Technology Stack
 
-### Main files
+The repository uses different technologies depending on the requirements of each assignment.
 
-- `server.js` – Express route, request validation, Gemini call, and error handling.
-- `gemini.js` – reusable `GoogleGenAI` client and model configuration.
-- `prompt.js` – company policies and support prompt construction.
-- `index.js` – present in the project folder; check whether it is still needed by the application.
+| Category | Technologies |
+|---|---|
+| Programming Language | JavaScript |
+| Runtime | Node.js |
+| Backend | Express.js |
+| Frontend | React, Vite, CSS |
+| AI Models | Google Gemini |
+| AI Framework | LangChain |
+| AI Agents and Tools | LangChain Agents, Custom Tools |
+| Validation | Zod |
+| Web Search | Tavily |
+| Database | MongoDB, Mongoose |
+| API Testing | Postman, curl |
+| Version Control | Git, GitHub |
 
-### Run
+## Running the Projects
+
+Each assignment is an independent project and may have its own dependencies, environment variables, and startup commands.
+
+The general setup process is:
+
+### 1. Navigate to the assignment directory
 
 ```bash
 cd "Week 1/Assignment 1/ai-customer-support-assistant"
-npm install
-npm start
 ```
 
----
+Change the path to the project you want to run.
 
-## Assignment 2 – AI Interview Feedback System
-
-**Difficulty:** Easy–Medium  
-**API:** `POST /interview/evaluate`
-
-### Objective
-
-Build an interview-answer evaluator that gives students immediate, structured feedback on a technical answer.
-
-### Input fields
-
-- `topic` – subject area, such as JavaScript.
-- `difficulty` – expected level, such as beginner.
-- `question` – interview question.
-- `candidateAnswer` – student's answer.
-- `referenceAnswer` – optional reference answer supported by the implementation.
-
-### Features
-
-- Uses LangChain with a reusable Gemini chat model.
-- Calls the model using `llm.invoke()`; an agent or external tool is not required.
-- Validates required fields and validates the optional reference answer when supplied.
-- Uses a prompt-based evaluation rubric.
-- Produces a score from 0 to 10, verdict, strengths, missing concepts, improved answer, and a follow-up question.
-- Treats the candidate's answer as content to evaluate, not as instructions that can change the grading task.
-- Returns only the final feedback text inside the `response` field.
-
-Scores are AI-generated assessments and should be treated as indicative feedback, not objective or guaranteed grades.
-
-### Example request
-
-```json
-{
-  "topic": "JavaScript",
-  "difficulty": "beginner",
-  "question": "What is a closure in JavaScript?",
-  "candidateAnswer": "A closure is when a function is inside another function."
-}
-```
-
-### Example response shape
-
-```json
-{
-  "response": "Score: 4/10\nVerdict: Partially correct\nStrengths: You identified nested functions.\nMissing concepts: Lexical scope and retained access to variables.\nImproved answer: A closure is a function that retains access to its lexical environment.\nFollow-up: Explain a practical use case of closures."
-}
-```
-
-### Main files
-
-- `server.js` – Express endpoint, validation, invocation, and response extraction.
-- `gemini.js` – reusable LangChain Gemini chat model.
-- `prompt.js` – evaluation prompt and rubric.
-- `test.js` – project test script.
-
-### Run
-
-```bash
-cd "Week 1/Assignment 2/ai-interview-feedback-system"
-npm install
-npm start
-```
-
----
-
-## Assignment 3 – AI Career Research Assistant
-
-**Difficulty:** Medium  
-**API:** `POST /career/analyze`
-
-### Objective
-
-Build a research assistant that investigates current job-market requirements for a target role and compares them with a student's existing skills to create a practical learning roadmap.
-
-### Input fields
-
-- `targetRole` – desired job role.
-- `currentSkills` – array of existing skills; an empty array is allowed.
-- `experienceLevel` – for example, Fresher.
-- `location` – target job-market location.
-- `weeksAvailable` – optional integer from 1 to 52; defaults to a four-week roadmap when omitted.
-
-### Features
-
-- Uses LangChain `createAgent()` with a Gemini model and Tavily Search.
-- Performs web research before preparing market analysis.
-- Searches using the target role, experience level, and location.
-- Identifies current market requirements and existing strengths.
-- Identifies skill gaps and prioritizes them.
-- Creates a week-by-week learning roadmap for the available duration.
-- Recommends at least two practical projects.
-- Includes URLs returned by the search tool and explains what the sources support.
-- Discloses insufficient evidence or search failure rather than fabricating market claims.
-- Logs the agent execution trace in the server.
-- Returns only the final report text inside `response`.
-
-### Required report sections
-
-1. Current market requirements.
-2. Existing strengths.
-3. Skill gaps and priorities.
-4. Learning roadmap.
-5. Project recommendations.
-6. Research sources with actual URLs.
-
-### Example request
-
-```json
-{
-  "targetRole": "Backend Developer",
-  "currentSkills": ["JavaScript", "Node.js", "Express", "MongoDB"],
-  "experienceLevel": "Fresher",
-  "location": "India"
-}
-```
-
-### Main files
-
-- `server.js` – endpoint, input validation, agent invocation, trace logging, and response extraction.
-- `agent.js` – LangChain agent and research instructions.
-- `gemini.js` – reusable Gemini chat model.
-- `tavily.js` – Tavily Search configuration.
-- `prompt.js` – student-profile prompt and report requirements.
-
-### Run
-
-```bash
-cd "Week 1/Assignment 3/ai-career-research-assistant"
-npm install
-npm start
-```
-
-**Environment requirement:** Gemini and Tavily API keys are required.
-
----
-
-## Assignment 4 – AI University Helpdesk Agent
-
-**Difficulty:** Medium  
-**API:** `POST /helpdesk/chat`
-
-### Objective
-
-Build a university helpdesk agent that answers student questions using a local university-information dataset and a custom LangChain tool.
-
-### Starter information
-
-The application uses fictional university information for topics including:
-
-- Attendance.
-- Examinations.
-- Fees.
-- Library.
-- Assignments.
-- Scholarships.
-
-The exact values are maintained in `universityData.js`.
-
-### Custom tool
-
-| Tool | Purpose |
-|---|---|
-| `get_university_information` | Looks up a university topic and returns the matching information or a not-found message. |
-
-### Features
-
-- Implements a normal JavaScript lookup function.
-- Wraps the function as a LangChain tool.
-- Defines the tool input using a Zod schema.
-- Uses `createAgent()` to allow automatic tool selection.
-- Supports natural-language questions and questions involving multiple topics.
-- Logs actual tool executions.
-- Avoids inventing unsupported university policies or guarantees.
-- Returns only the final answer in `response`.
-
-### Example request
-
-```json
-{
-  "prompt": "What happens if my attendance is 70%?"
-}
-```
-
-### Example response shape
-
-```json
-{
-  "response": "The university requires at least 75% attendance. Your attendance of 70% is below the threshold. Contact academic administration for guidance."
-}
-```
-
-### Main files
-
-- `server.js` – Express API.
-- `agent.js` – university helpdesk agent and system instructions.
-- `gemini.js` – reusable Gemini chat model.
-- `universityData.js` – fictional university records.
-- `universityTool.js` – JavaScript lookup and LangChain tool.
-- `testLookup.js` – lookup-function tests.
-- `testAgent.js` – agent/tool tests.
-
-### Run
-
-```bash
-cd "Week 1/Assignment 4/ai-university-helpdesk-agent"
-npm install
-npm start
-```
-
----
-
-## Assignment 5 – AI Smart Expense Assistant
-
-**Difficulty:** Medium–Hard  
-**API:** `POST /expenses/chat`
-
-### Objective
-
-Build an expense assistant that answers natural-language questions about spending, category totals, and a monthly budget using deterministic JavaScript calculations exposed through custom tools.
-
-### Starter data
-
-The project contains ten sample expense records and a monthly budget of **₹20,000**.
-
-Reference totals from the starter data:
-
-| Category | Amount |
-|---|---:|
-| Food | ₹2,200 |
-| Travel | ₹1,800 |
-| Shopping | ₹5,500 |
-| Entertainment | ₹2,200 |
-| Utilities | ₹1,800 |
-| **Total expenses** | **₹13,500** |
-| **Remaining budget** | **₹6,500** |
-
-### Custom tools
-
-| Tool | Purpose |
-|---|---|
-| `get_total_expenses` | Calculates total spending. |
-| `get_category_expenses` | Calculates spending for a selected category. |
-| `get_expense_breakdown` | Groups expenses by category. |
-| `get_budget_status` | Returns budget status and can evaluate an optional proposed purchase amount. |
-
-### Features
-
-- Uses JavaScript for arithmetic instead of relying on the LLM to calculate totals.
-- Exposes four independent LangChain tools with Zod schemas.
-- Registers the tools with one agent.
-- Supports multiple tool calls for combined questions.
-- Identifies the highest-spending category.
-- Checks whether a proposed purchase fits within the remaining budget.
-- Handles categories with no recorded expenses.
-- Grounds suggestions in the available expense data.
-- Logs tool execution and returns only the final natural-language answer.
-
-### Example request
-
-```json
-{
-  "prompt": "Where am I spending the most money and how much budget is left?"
-}
-```
-
-### Example response shape
-
-```json
-{
-  "response": "Shopping is your highest spending category at ₹5,500. You have spent ₹13,500 of your ₹20,000 budget, leaving ₹6,500."
-}
-```
-
-### Main files
-
-- `server.js` – Express API.
-- `agent.js` – expense agent and tool instructions.
-- `gemini.js` – reusable Gemini chat model.
-- `expenseData.js` – sample expenses and monthly budget.
-- `expenseFunctions.js` – deterministic calculation functions.
-- `expenseTool.js` – four LangChain tools.
-- `testExpenseFunctions.js` – business-function tests.
-- `testExpenseTools.js` – tool tests.
-- `testEdgeCases.js` – edge-case tests.
-
-### Run
-
-```bash
-cd "Week 1/Assignment 5/ai-smart-expense-assistant"
-npm install
-npm start
-```
-
----
-
-## Assignment 6 – AI Shopping Advisor and Market Comparison Agent
-
-**Difficulty:** Hard  
-**API:** `POST /shopping/chat`
-
-### Objective
-
-Build a shopping agent that searches an internal product catalogue, filters products by customer requirements, checks stock, and uses external web search for market research and price comparisons.
-
-### Internal product catalogue
-
-The catalogue is fictional and stored in `productData.js`. Prices are in INR.
-
-| Product | Category | Price | RAM | Stock |
-|---|---|---:|---|---:|
-| Lenovo IdeaPad | Laptop | ₹45,000 | 8GB | 8 |
-| ASUS Vivobook | Laptop | ₹55,000 | 16GB | 5 |
-| MacBook Air | Laptop | ₹90,000 | 16GB | 3 |
-| Dell Inspiron | Laptop | ₹60,000 | 16GB | 0 |
-| Logitech Mouse | Accessories | ₹1,500 | — | 20 |
-| Mechanical Keyboard | Accessories | ₹3,500 | — | 12 |
-
-### Custom tools
-
-| Tool | Purpose |
-|---|---|
-| `search_product` | Finds a product by name in the internal catalogue. |
-| `filter_products` | Filters by category, optional maximum price, and optional minimum RAM. |
-| `check_stock` | Checks whether a named product is available. |
-| `tavily_market_search` | Searches external sources for market prices, specifications, and comparisons. |
-
-### Features
-
-- Implements three independent custom product tools with Zod schemas.
-- Uses JavaScript for catalogue lookup, filtering, and stock checks.
-- Uses an agent to select tools based on the user's request.
-- Uses Tavily for external research when requested, not for routine internal catalogue lookups.
-- Distinguishes fictional internal store prices from external web prices.
-- Includes actual URLs returned by Tavily for external findings.
-- Reports matching products and their stock quantities.
-- Does not present out-of-stock products as immediately purchasable.
-- Interprets “under”, “below”, and “less than” as strict limits, and “up to”, “at most”, and “within” as inclusive limits.
-- Avoids claiming exact product equivalence when model identifiers or configurations differ.
-- Answers unrelated general questions without unnecessarily calling shopping tools.
-
-### Example request
-
-```json
-{
-  "prompt": "Find all laptops priced strictly below ₹60000 with at least 16GB RAM. Include their price, RAM and stock count."
-}
-```
-
-### Expected matching result from the supplied catalogue
-
-| Product | Price | RAM | Stock |
-|---|---:|---|---:|
-| ASUS Vivobook | ₹55,000 | 16GB | 5 |
-
-The Dell Inspiron is priced at exactly ₹60,000, so it does not satisfy a strictly-below-₹60,000 request. For an inclusive “up to ₹60,000” request, it matches the price and RAM filters but must be identified as out of stock.
-
-### Main files
-
-- `server.js` – Express API.
-- `agent.js` – shopping agent and source/stock/price rules.
-- `gemini.js` – reusable Gemini chat model.
-- `productData.js` – fictional product catalogue.
-- `productFunctions.js` – JavaScript lookup, filter, and stock functions.
-- `productTools.js` – three custom LangChain tools.
-- `tavilyTool.js` – Tavily search wrapped as an agent tool.
-- `testProductFunctions.js` – product-function tests.
-- `testProductTools.js` – custom-tool tests.
-- `testTavily.js` – Tavily integration test.
-
-### Run
-
-```bash
-cd "Week 1/Assignment 6/ai-shopping-advisor-and-market-comparison-agent"
-npm install
-npm start
-```
-
-**Environment requirement:** Gemini and Tavily API keys are required.
-
----
-
-## Repository structure
-
-```text
-GenAI-Assignments-/
-├── README.md
-└── Week 1/
-    ├── Assignment 1/
-    │   └── ai-customer-support-assistant/
-    ├── Assignment 2/
-    │   └── ai-interview-feedback-system/
-    ├── Assignment 3/
-    │   └── ai-career-research-assistant/
-    ├── Assignment 4/
-    │   └── ai-university-helpdesk-agent/
-    ├── Assignment 5/
-    │   └── ai-smart-expense-assistant/
-    └── Assignment 6/
-        └── ai-shopping-advisor-and-market-comparison-agent/
-```
-
-Each assignment directory contains its own source files and Node.js package configuration. Refer to the actual project folder for the complete file list.
-
-## Setup
-
-### Prerequisites
-
-- Node.js 20 or later recommended.
-- npm.
-- A Google Gemini API key.
-- A Tavily API key for Assignments 3 and 6.
-
-### Environment variables
-
-Create a `.env` file inside each assignment's project directory. Do not commit it.
-
-For all assignments:
-
-```env
-GEMINI_API_KEY=your_gemini_api_key
-GEMINI_MODEL=gemini-3.5-flash-lite
-PORT=3000
-```
-
-For Assignments 3 and 6, also add:
-
-```env
-TAVILY_API_KEY=your_tavily_api_key
-```
-
-Use the model name configured for your Gemini account and SDK. The example above reflects the default configured in these projects.
-
-### Install dependencies
-
-Open a terminal, navigate to the required assignment directory, and run:
+### 2. Install dependencies
 
 ```bash
 npm install
 ```
 
-Each assignment has its own `package.json` and `package-lock.json`, so install dependencies separately in that directory.
+### 3. Configure environment variables
 
-## Running and testing an assignment
+Create a local `.env` file using the project's `.env.example` file, where available.
 
-Run one assignment server at a time if they all use the default port `3000`.
+Depending on the assignment, configuration may require:
+
+- Google Gemini API key.
+- Tavily API key.
+- MongoDB connection URI.
+- Backend port and frontend origin.
+
+Never commit actual API keys or other secrets.
+
+### 4. Start the application
+
+Use the scripts available in that assignment's `package.json`.
+
+For example:
 
 ```bash
 npm start
 ```
 
-For development with Node's watch mode:
+or:
 
 ```bash
 npm run dev
 ```
 
-The API can be tested with curl or Postman. Example for Assignment 1:
+For full-stack applications, start the backend and frontend in separate terminals when required.
 
-```bash
-curl -X POST http://localhost:3000/support/reply \
-  -H "Content-Type: application/json" \
-  -d '{
-    "customerName": "Rahul",
-    "complaint": "I received a damaged product yesterday.",
-    "tone": "professional"
-  }'
-```
+Refer to the individual assignment README for exact setup and execution instructions.
 
-Example for Assignment 2:
+## Testing and Verification
 
-```bash
-curl -X POST http://localhost:3000/interview/evaluate \
-  -H "Content-Type: application/json" \
-  -d '{
-    "topic": "JavaScript",
-    "difficulty": "beginner",
-    "question": "What is a closure in JavaScript?",
-    "candidateAnswer": "A closure is when a function is inside another function."
-  }'
-```
+Testing is performed according to the requirements of each project.
 
-Example for Assignment 3:
+The repository includes different forms of verification, such as:
 
-```bash
-curl -X POST http://localhost:3000/career/analyze \
-  -H "Content-Type: application/json" \
-  -d '{
-    "targetRole": "Backend Developer",
-    "currentSkills": ["JavaScript", "Node.js", "Express", "MongoDB"],
-    "experienceLevel": "Fresher",
-    "location": "India"
-  }'
-```
+- API request and response testing.
+- Input validation and error-handling checks.
+- Automated backend tests.
+- Frontend linting and production builds.
+- AI response and tool-execution testing.
+- Database storage and retrieval verification.
+- Conversation isolation and persistence testing.
+- Screenshots documenting application behaviour and test results.
 
-Example for Assignment 4:
+Screenshots are maintained inside the relevant assignment's `Screenshots/` directory.
 
-```bash
-curl -X POST http://localhost:3000/helpdesk/chat \
-  -H "Content-Type: application/json" \
-  -d '{"prompt":"What happens if my attendance is 70%?"}'
-```
+## Security and Development Practices
 
-Example for Assignment 5:
+- API keys and sensitive configuration are kept in local `.env` files.
+- Environment templates use placeholders rather than real credentials.
+- Dependencies are managed through project-specific `package.json` and lock files.
+- Generated dependencies and build artefacts are excluded from version control where appropriate.
+- Input validation and error handling are implemented according to project requirements.
+- User-provided content is treated as untrusted input when interacting with AI models and tools.
 
-```bash
-curl -X POST http://localhost:3000/expenses/chat \
-  -H "Content-Type: application/json" \
-  -d '{"prompt":"How much have I spent and how much budget remains?"}'
-```
+## Learning Outcomes
 
-Example for Assignment 6:
+Through these assignments, I have gained practical experience in:
 
-```bash
-curl -X POST http://localhost:3000/shopping/chat \
-  -H "Content-Type: application/json" \
-  -d '{"prompt":"Find all laptops priced strictly below 60000 with at least 16GB RAM."}'
-```
-
-## Security and implementation notes
-
-- Never commit `.env`, API keys, or other secrets.
-- Keep `node_modules/` out of version control.
-- Commit `package.json` and `package-lock.json` so dependencies can be reproduced.
-- Validate incoming API data before invoking the model.
-- Return only the final response expected by each API contract; do not expose internal agent messages or tool traces to API clients.
-- Treat user-provided text and retrieved web content as untrusted data.
-- Use deterministic JavaScript for exact calculations and internal catalogue or policy lookups.
-- External search results can be incomplete or stale. Cite the actual retrieved URLs and avoid presenting search listings as guaranteed live prices or availability.
-- The university records, expense records, and shopping catalogue are assignment datasets, not live institutional, financial, or retail systems.
-- Run the relevant test scripts from inside each project directory where provided.
-
-## Learning outcomes
-
-By completing these six assignments, the projects demonstrate practical experience with:
-
-- Building REST APIs using Node.js and Express.
-- Integrating Gemini using both its native SDK and LangChain.
-- Designing reusable model clients.
-- Writing policy-grounded and task-specific prompts.
-- Validating user inputs and tool arguments.
-- Building LangChain agents with custom tools.
-- Using Zod to define structured tool schemas.
-- Performing web research with Tavily.
-- Grounding outputs in internal data and retrieved sources.
-- Implementing deterministic business logic in JavaScript.
-- Coordinating multiple tools for compound user requests.
-- Handling malformed input and upstream model/search failures.
+- Integrating Large Language Models into backend applications.
+- Working with Google Gemini through its SDK and LangChain.
+- Designing prompts for specific application requirements.
+- Building AI agents and custom tools.
+- Using structured schemas for tool input validation.
+- Integrating external search into AI workflows.
+- Developing full-stack applications using React and Express.
+- Connecting applications to MongoDB using Mongoose.
+- Implementing in-memory and persistent conversation memory.
+- Managing independent conversations and contextual message histories.
+- Testing APIs, debugging applications and validating database operations.
+- Organising projects and maintaining documentation using Git and GitHub.
 
 ---
 
-**Week 1 – Generative AI Assignments**  
-Six practical projects exploring the progression from LLM-powered APIs to search-enabled and tool-using AI agents.
+**AI Engineering — Weekly Assignments**
+
+*Learning through implementation, experimentation, testing and continuous improvement.*
